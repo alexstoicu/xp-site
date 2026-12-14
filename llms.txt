@@ -6,6 +6,8 @@ nuked_duke works with radiation by day. After hours, this site documents what ha
 
 ## AI experiments
 
+- [Hacking a budget smartwatch into a cyberpunk HUD](https://xp.stoicscience.us/experiments/watch-faces.html): How an AI agent recorded a phone app installing a watch face over Bluetooth, cracked the closed face format (chunked FastLZ, RGB565 images with 4-bit alpha, a JSON widget list), wrote its own Windows Bluetooth uploader and built three animated cyberpunk faces. The glitch effect is a seconds-counter widget whose digit 9 is a glitch image.
+- [netwatch-faces on GitHub](https://github.com/alexstoicu/netwatch-faces): Source for the three faces, the face builders (Python), the Windows Bluetooth uploader (C#) and the format notes. MIT license.
 - [Waking up a 27-year-old war game](https://xp.stoicscience.us/experiments/codename-eagle.html): How an AI agent got Codename Eagle (1999) installing and running on 64-bit Windows 11. Covers SafeDisc and secdrv.sys, a 16-bit InstallShield stub, a hidden registry check (Status = 968237 REG_DWORD), dgVoodoo2 and an Inno Setup installer.
 - [Codename Eagle on Windows 11: full guide (Markdown)](https://xp.stoicscience.us/downloads/codename-eagle-win11-guide.md): The complete reproducible step-by-step guide, written for humans and AI agents. No game files included; bring your own legal copy.
 

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!-- EXPERIMENT PAGE: one experiment per file, inside the experiments/ folder.
+     This file is one folder deeper than index.html, so every link to the
+     main site starts with ../ ("go up one folder first") -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hacking a budget smartwatch into a cyberpunk HUD &middot; Night Lab XP</title>
+  <meta name="description" content="How an AI agent (Claude Code) cracked the closed watch-face format of a budget fitness watch over Bluetooth and built three animated cyberpunk faces: a glitching yellow HUD, binary rain and a synthwave neon grid.">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <!-- DISCOVERY TAGS: help search engines and AI crawlers understand this page -->
+  <meta name="keywords" content="custom watch face, smartwatch hacking, ID208 Plus, VeryFit, watch face format, Bluetooth reverse engineering, btsnoop, cyberpunk watch face, animated watch face, Claude Code, AI agent">
+  <meta name="author" content="nuked_duke">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <!-- canonical = the one official address of this page -->
+  <link rel="canonical" href="https://xp.stoicscience.us/experiments/watch-faces.html">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://xp.stoicscience.us/llms.txt">
+  <!-- Open Graph: the preview card when the link is shared (chat apps, social) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Night Lab XP">
+  <meta property="og:title" content="hacking a budget smartwatch into a cyberpunk HUD &middot; Night Lab XP">
+  <meta property="og:description" content="An AI agent cracked a closed watch-face format over Bluetooth and built three animated cyberpunk faces.">
+  <meta property="og:url" content="https://xp.stoicscience.us/experiments/watch-faces.html">
+  <meta property="og:image" content="https://xp.stoicscience.us/images/watch/watch-faces-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Structured data (JSON-LD): facts about this page in a format machines read directly -->
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Hacking a budget smartwatch into a cyberpunk HUD", "description": "How an AI agent cracked a closed smartwatch face format over Bluetooth and built three animated cyberpunk watch faces.", "datePublished": "2026-12-14", "author": {"@type": "Person", "name": "nuked_duke", "alternateName": "The Nuked Duke", "url": "https://xp.stoicscience.us/about.html", "sameAs": ["https://github.com/alexstoicu"]}, "image": "https://xp.stoicscience.us/images/watch/watch-faces-card.png", "url": "https://xp.stoicscience.us/experiments/watch-faces.html"}
+  </script>
+
+  <!-- PAGE-ONLY STYLE: the three-face gallery. Kept here so style.css stays untouched -->
+  <style>
+    .faces {
+      display: flex;                 /* the three faces side by side */
+      flex-wrap: wrap;               /* ...and stacked on phones */
+      gap: 8px;
+      justify-content: space-between;
+      margin: 8px 0;
+    }
+    .faces figure {
+      flex: 1 1 220px;               /* grow, shrink, start at 220px */
+      margin: 0;
+      border: 1px solid var(--border);
+      background: #000;
+      padding: 6px;
+      text-align: center;
+    }
+    .faces img {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      image-rendering: pixelated;    /* keep the watch pixels crisp when scaled */
+    }
+    .faces figcaption {
+      text-align: left;
+      margin-top: 4px;
+    }
+    .faces figcaption strong {
+      color: var(--crimson);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER: copied from index.html, with ../ added to every link -->
+  <header>
+    <!-- The title is the home link -->
+    <h1><a href="../index.html">Night Lab XP</a></h1>
+
+    <nav>
+      <a href="../ai-experiments.html">[ai experiments]</a> |
+      <a href="../journal.html">[zapped blog]</a> |
+      <a href="../games.html">[games]</a> |
+      <a href="../apps.html">[apps]</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>ai experiments</h2>
+
+      <!-- ARTICLE: the experiment write-up -->
+      <article class="box">
+        <p class="date"><time datetime="2026-12-14">14 Dec 2026</time></p>
+        <h3>hacking a budget smartwatch into a cyberpunk HUD</h3>
+
+        <!-- THE FACES: the three results first, because that's what you came for -->
+        <div class="faces">
+          <figure>
+            <img src="../images/watch/yellow-hud.gif" width="240" height="284" alt="Yellow cyberpunk HUD watch face: heart rate trace sweeping, time glitching every ten seconds">
+            <figcaption><strong>yellow HUD</strong>: a live heartbeat trace under the pulse.
+              every ten seconds the time tears apart and the signature flashes.</figcaption>
+          </figure>
+          <figure>
+            <img src="../images/watch/cyber-rain.gif" width="240" height="284" alt="Green terminal watch face with binary and hex rain falling behind see-through panels">
+            <figcaption><strong>cyber rain</strong>: binary and hex rain falling behind
+              see-through terminal panels. somewhere in the rain, three letters.</figcaption>
+          </figure>
+          <figure>
+            <img src="../images/watch/neon-grid.gif" width="240" height="284" alt="Synthwave watch face with a striped neon sun and a scrolling purple grid">
+            <figcaption><strong>neon grid</strong>: synthwave sun, a grid floor rolling toward you,
+              and a little flame that actually burns.</figcaption>
+          </figure>
+        </div>
+        <p class="dim">the GIFs are rendered from the exact frames that get sent to the watch.</p>
+
+        <!-- THE STORY: why this experiment happened -->
+        <p><strong>why</strong></p>
+        <p>I wear a cheap fitness watch. The kind with a phone app full of stock faces:
+           cartoon clocks, Christmas trees, nothing that looks like it belongs on the
+           wrist of someone who works with radiation and stays up past midnight.</p>
+        <p>I wanted my own faces. Cyberpunk ones. With my initials hidden somewhere.</p>
+
+        <!-- THE PROBLEM -->
+        <p><strong>the problem</strong></p>
+        <p>There's no designer tool for this watch. No SDK, no docs, no community.
+           Faces are a closed file format that only the official phone app knows
+           how to build and send. From the outside, it's a black box with a screen.</p>
+
+        <!-- WHAT THE AI DID: ol = ordered (numbered) list -->
+        <p><strong>what the AI did</strong></p>
+        <ol>
+          <li>Recorded the phone app installing a stock face, using Android's
+              built-in Bluetooth log, and replayed the conversation byte by byte.</li>
+          <li>Cracked the face file: compressed chunks, a table of contents,
+              pictures in 16-bit color with a tiny transparency layer, and a short
+              JSON recipe that says "time goes here, steps go there".</li>
+          <li>Wrote its own uploader, so the laptop talks to the watch directly over
+              Bluetooth. No phone in the loop.</li>
+          <li>Drew every digit, panel, icon and frame in Python, then packed it all
+              into the watch's own format.</li>
+          <li>Learned what the watch can animate by taking apart a few stock faces:
+              frame animations, a seconds counter, and analog clock hands.</li>
+        </ol>
+
+        <!-- THE TRICKS: the fun part, kept short -->
+        <p><strong>the tricks</strong></p>
+        <ul>
+          <li>The glitch isn't an animation. It's the seconds counter in disguise:
+              digits 0 to 8 are blank, and digit 9 is a picture of a glitch.
+              So it fires on every second ending in 9.</li>
+          <li>The watch redraws about two or three times a second. Every animation
+              had to be slowed down until the watch could keep up.</li>
+          <li>The whole watch has about 1.8 MB for faces. Every frame was budgeted
+              like rations on a long trip.</li>
+          <li>An early version made bits flicker by hiding them on an invisible
+              second hand that jumps exactly one slot per tick. It worked. It
+              didn't make the final cut, but it earned a mention.</li>
+        </ul>
+
+        <!-- THE RESULT -->
+        <p><strong>result</strong></p>
+        <p>Three animated faces, designed in conversation, built and uploaded from a
+           laptop in one long night. The watch didn't get a firmware update. It got
+           a new personality.</p>
+        <p>Nothing here can brick the watch: faces live above the firmware, and a
+           bad one is just deleted from the app.</p>
+
+        <!-- SOURCE -->
+        <p><strong>source</strong></p>
+        <p>everything is open: the three faces, the tools that build them, the uploader and
+           the format notes. <a href="https://github.com/alexstoicu/netwatch-faces">github.com/alexstoicu/netwatch-faces</a>.
+           built for the ID208 Plus; if yours speaks the same language, it might just work.</p>
+
+        <p class="dim">fan-made, for fun. not affiliated with the watch maker, its app,
+           or any game the faces might remind you of.</p>
+
+        <p class="meta">mood: 50/50 &middot; three letters, hidden in plain sight</p>
+      </article>
+
+      <!-- COMMENTS: approved comments are pasted here by hand.
+           Copy the <div class="comment"> block for each one you publish -->
+      <div class="box">
+        <h3>comments</h3>
+        <p class="dim">no transmissions yet.</p>
+      </div>
+
+      <!-- COMMENT FORM: sends the comment to your email through Web3Forms.
+           Nothing is published automatically: you read it, then paste the
+           good ones into the comments box above. -->
+      <div class="box">
+        <h3>leave a comment</h3>
+        <form class="comment-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="347fa2f7-6c4d-4113-8c06-d35090430f7a">
+          <input type="hidden" name="subject" value="Night Lab XP comment: watch-faces">
+          <input type="hidden" name="from_name" value="Night Lab XP">
+          <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
+
+          <label for="name">name (optional, leave empty to stay anonymous)</label>
+          <input type="text" id="name" name="name" maxlength="60" placeholder="anonymous">
+
+          <label for="message">comment</label>
+          <textarea id="message" name="message" rows="5" maxlength="2000" required></textarea>
+
+          <button type="submit">transmit &raquo;</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- FORM SCRIPT: same as on the other experiment pages -->
+      <script>
+        const form = document.querySelector(".comment-form");
+        const status = form.querySelector(".form-status");
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          status.textContent = "transmitting...";
+          try {
+            const response = await fetch(form.action, { method: "POST", body: new FormData(form) });
+            if (response.ok) {
+              status.textContent = "received. it'll show up here if it survives review.";
+              form.reset();
+            } else {
+              status.textContent = "signal lost. try again later.";
+            }
+          } catch (error) {
+            status.textContent = "signal lost. try again later.";
+          }
+        });
+      </script>
+
+      <!-- Back link to the list of experiments -->
+      <p><a href="../ai-experiments.html">&laquo; all experiments</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Night Lab Experience &middot; best viewed at 800x600 after midnight</p>
+  </footer>
+
+</body>
+</html>
