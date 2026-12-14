@@ -60,10 +60,165 @@
     .faces figcaption strong {
       color: var(--crimson);
     }
+    /* ---------- THEME PLAYER: power switch ---------- */
+    /* sticky like a frozen spreadsheet row: stays at the top while the page scrolls.
+       FACEPLATE: olive gunmetal plate (same metal as the switch), brushed texture, corner screws,
+       caution strips, etched labels, and the switch's two bus lines running out to the edges.
+       All drawn in CSS, so it scales with the panel when it shrinks into the top controller. */
+    .nw-player {
+      --scr: 18px; --bus1: 17px; --bus2: 45px; --haz: 5px;
+      text-align: center; margin: 6px 0 18px; padding: 10px 0 14px;
+      position: sticky; top: 0; z-index: 10;
+      border: 1px solid #0c0e06; border-radius: 4px;
+      background:
+        radial-gradient(circle, #b9c08a 0 1.5px, #5a6436 2px 3.4px, #20250f 3.8px 4.6px, transparent 5px) left 4px top 4px / var(--scr) var(--scr) no-repeat,
+        radial-gradient(circle, #b9c08a 0 1.5px, #5a6436 2px 3.4px, #20250f 3.8px 4.6px, transparent 5px) right 4px top 4px / var(--scr) var(--scr) no-repeat,
+        radial-gradient(circle, #b9c08a 0 1.5px, #5a6436 2px 3.4px, #20250f 3.8px 4.6px, transparent 5px) left 4px bottom 4px / var(--scr) var(--scr) no-repeat,
+        radial-gradient(circle, #b9c08a 0 1.5px, #5a6436 2px 3.4px, #20250f 3.8px 4.6px, transparent 5px) right 4px bottom 4px / var(--scr) var(--scr) no-repeat,
+        linear-gradient(transparent calc(var(--bus1) - 1px), rgba(83, 200, 255, 0.38) calc(var(--bus1) - 1px) calc(var(--bus1) + 1px), transparent calc(var(--bus1) + 1px)),
+        linear-gradient(transparent calc(var(--bus2) - 1px), rgba(83, 200, 255, 0.38) calc(var(--bus2) - 1px) calc(var(--bus2) + 1px), transparent calc(var(--bus2) + 1px)),
+        repeating-linear-gradient(-45deg, #9ba56b 0 5px, #262c14 5px 10px) left 26px top 0 / calc(100% - 52px) var(--haz) no-repeat,
+        repeating-linear-gradient(-45deg, #9ba56b 0 5px, #262c14 5px 10px) left 26px bottom 0 / calc(100% - 52px) var(--haz) no-repeat,
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0 2px, transparent 2px 5px) left 22px center / 26px 44% no-repeat,
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0 2px, transparent 2px 5px) right 22px center / 26px 44% no-repeat,
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+        linear-gradient(#3a4123, #262b16 45%, #1a1e0e);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -2px 0 rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.7);
+      transition: box-shadow 0.3s;
+    }
+    /* etched lettering on the plate */
+    .nw-player::before, .nw-player::after {
+      position: absolute; bottom: calc(var(--haz) + 5px);
+      font: 600 9px Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif; letter-spacing: 3px;
+      color: #7d8752; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+    }
+    .nw-player::before { content: "NETWATCH // AUDIO MODULE"; left: 58px; }
+    .nw-player::after  { content: "UNIT 01 \00B7  ALX"; right: 58px; }
+    .nw-player.nw-stuck { --scr: 14px; --bus1: 11px; --bus2: 30px; --haz: 3px; padding: 6px 0 4px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 16px rgba(0, 0, 0, 0.85); }
+    .nw-player.nw-stuck::before, .nw-player.nw-stuck::after { font-size: 8px; letter-spacing: 2px; }
+    .nw-player.nw-stuck::before, .nw-player.nw-stuck::after { display: none; }   /* compact bar: no lettering */
+    @media (max-width: 600px) { .nw-player::before, .nw-player::after { display: none; } }
+    .nw-player .nw-switch { transition: width 0.25s; position: relative; }
+    .nw-player.nw-stuck .nw-credit { display: none; }
+    /* the "now playing" readout: a small recessed LCD */
+    .nw-lcd {
+      font: 12px "Share Tech Mono", Consolas, monospace; color: #5cff8f; text-shadow: 0 0 6px rgba(92, 255, 143, 0.6);
+      background: #050d07; border: 1px solid #000; border-radius: 3px; padding: 2px 10px;
+      box-shadow: inset 0 0 8px #000, 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .nw-lcd strong { color: #b8ffcf; }
+    .nw-vol { color: #7d8752; font-weight: bold; letter-spacing: 2px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8); }
+    .nw-row { display: flex; align-items: center; justify-content: center; gap: 16px; }
+    .nw-player .nw-switch { width: 260px; flex: 0 0 auto; }
+    .nw-player.nw-stuck .nw-switch { width: 180px; }
+    .nw-player.nw-stuck .nw-lcd { font-size: 11px; padding: 1px 8px; }
+    .nw-vol input { width: 110px; }
+    .nw-credit { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--haz) + 2px); margin: 0; }
+    @media (max-width: 600px) {
+      .nw-row { flex-wrap: wrap; gap: 6px 12px; }
+      .nw-player .nw-switch { order: -1; flex-basis: 100%; width: auto; max-width: 260px; margin: 0 auto; }
+      .nw-player.nw-stuck .nw-switch { max-width: 180px; }
+      .nw-credit { display: none; }
+    }
+    .nw-sentinel { height: 1px; }
+    /* ENTRY GATE: only shown when the browser blocks autoplay; one click starts the music */
+    .nw-gate {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+      background: radial-gradient(ellipse at center, rgba(20, 6, 30, 0.92), rgba(0, 0, 0, 0.97));
+      cursor: pointer; text-align: center;
+    }
+    body.nw-blocked .nw-gate { display: flex; }
+    .nw-gate .nw-gtitle { font: 600 13px Verdana, sans-serif; letter-spacing: 4px; color: var(--crimson); text-transform: uppercase; }
+    .nw-gate .nw-jack {
+      font: 600 30px Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif; letter-spacing: 3px; color: #2a0f02;
+      background: linear-gradient(#e2692a, #b44a12); border: 2px solid #262c14; border-radius: 8px; padding: 12px 34px;
+      box-shadow: 0 0 22px rgba(255, 122, 26, 0.55); animation: nw-breathe 2.4s ease-in-out infinite;
+    }
+    .nw-gate .nw-gsub { color: var(--dim); }
+    .nw-gate .nw-mute { color: var(--dim); font-size: 10px; text-decoration: underline; background: none; border: 0; cursor: pointer; }
+    .nw-switch { display: inline-block; width: min(340px, 100%); padding: 0; border: none; background: none; cursor: pointer; }
+    .nw-switch svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .nw-switch:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+    .nw-label   { font: 600 20px Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif; fill: #5f6650; letter-spacing: 2px; }
+    .nw-keytext { font: 600 22px Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif; fill: #6e2c08; letter-spacing: 1px; }
+    .nw-key    { transition: transform 0.12s; transform: translateX(1px); }
+    .nw-pressL { opacity: 0; }
+    .nw-pressR { opacity: 1; }
+    .nw-warm   { opacity: 0.15; transition: opacity 0.3s; }
+    .nw-onbar  { fill: #2a1406; }
+    .nw-offbar { fill: #7a2a08; }
+    .nw-out    { fill: none; stroke: #53c8ff; stroke-opacity: 0.35; stroke-width: 1.5; }
+    .nw-current { stroke-dasharray: 7 14; opacity: 0; transition: opacity 0.4s; }
+    .nw-switch:hover .nw-warm { opacity: 0.5; }
+    /* music playing: PLAY side pressed, ON light and current running */
+    body.nw-on .nw-key    { transform: translateX(-1px); }
+    body.nw-on .nw-pressL { opacity: 1; }
+    body.nw-on .nw-pressR { opacity: 0; }
+    body.nw-on .nw-warm   { opacity: 0.5; animation: nw-breathe 3.2s ease-in-out infinite; }
+    body.nw-on .nw-onbar  { fill: #ff7a1a; filter: drop-shadow(0 0 6px #ff7a1a); animation: nw-breathe 3.2s ease-in-out infinite; }
+    body.nw-on .nw-offbar { fill: #2a1406; }
+    body.nw-on .nw-current { opacity: 1; animation: nw-current 1.2s linear infinite; }
+    /* browser blocked autoplay: the ON light blinks and a hint shows */
+    body.nw-blocked .nw-onbar { fill: #ff7a1a; animation: nw-blink 0.9s steps(2) infinite; }
+    .nw-hint { display: none; color: var(--neon); }
+    body.nw-blocked .nw-hint { display: inline; animation: nw-blink 0.9s steps(2) infinite; }
+    @keyframes nw-breathe { 50% { opacity: 0.25; } }
+    @keyframes nw-current { to { stroke-dashoffset: -21; } }
+    @keyframes nw-blink { 50% { opacity: 0.2; } }
+    .nw-meta { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 2px; }
+    .nw-vol { color: var(--dim); display: inline-flex; align-items: center; gap: 6px; }
+    .nw-vol input {
+      -webkit-appearance: none; appearance: none; width: 140px; height: 8px; margin: 0;
+      background: linear-gradient(90deg, #53c8ff var(--v, 50%), #0d0f08 var(--v, 50%));
+      border: 1px solid #3a4320; border-radius: 2px;
+    }
+    .nw-vol input::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 14px; height: 18px; border-radius: 3px;
+      background: linear-gradient(#e2692a, #b44a12); border: 1px solid #262c14; box-shadow: 0 0 6px rgba(255, 122, 26, 0.6);
+    }
+    .nw-vol input::-moz-range-thumb {
+      width: 14px; height: 18px; border-radius: 3px;
+      background: linear-gradient(#e2692a, #b44a12); border: 1px solid #262c14; box-shadow: 0 0 6px rgba(255, 122, 26, 0.6);
+    }
+    .nw-credit { display: block; font-size: 8px; color: #59603c; margin-top: 3px; }
+    @media (prefers-reduced-motion: reduce) { .nw-warm, .nw-onbar, .nw-current, .nw-hint, .cb-pulse { animation: none !important; } }
+
+    /* ---------- CIRCUIT BOARD background (always on) ---------- */
+    #nw-board { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; }
+    header, main, footer { position: relative; z-index: 1; }
+    header { background: linear-gradient(to right, var(--box-bg) 50%, rgba(202, 85, 22, 0.25) 100%), var(--box-bg); }
+    .cb-trace { fill: none; stroke: #53c8ff; stroke-opacity: 0.14; stroke-width: 1.5; stroke-linejoin: round; }
+    .cb-pin   { fill: none; stroke: #b04bff; stroke-opacity: 0.3; stroke-width: 2; }
+    .cb-via   { fill: none; stroke: #53c8ff; stroke-opacity: 0.22; stroke-width: 1.2; }
+    .cb-chip  { fill: #07040d; stroke: #b04bff; stroke-opacity: 0.32; stroke-width: 1.5; }
+    .cb-core  { fill: none; stroke: #b04bff; stroke-opacity: 0.18; }
+    .cb-dot   { fill: #b04bff; fill-opacity: 0.35; }
+    .cb-bus   { fill: none; stroke: #53c8ff; stroke-opacity: 0.32; stroke-width: 1.5; stroke-linejoin: round; }
+    .cb-pad   { fill: none; stroke: #53c8ff; stroke-opacity: 0.45; stroke-width: 1.5; }
+    .cb-pulse {
+      fill: none; stroke: #5cff8f; stroke-opacity: 0.5; stroke-width: 2; stroke-linecap: round;
+      stroke-dasharray: 8 220; animation: cb-run linear infinite; animation-play-state: paused;
+    }
+    body.nw-on .cb-pulse { animation-play-state: running; }   /* current flows while the music plays */
+    @keyframes cb-run { from { stroke-dashoffset: 228; } to { stroke-dashoffset: 0; } }
+    /* promo video */
+    .promo video { width: 100%; height: auto; border: 1px solid var(--border); background: #000; }
   </style>
 </head>
 
 <body>
+
+  <!-- CIRCUIT BOARD: background drawing (watch-faces/circuit.js) -->
+  <svg id="nw-board" aria-hidden="true"></svg>
+
+  <!-- ENTRY GATE: shown only if the browser blocked autoplay -->
+  <div class="nw-gate" id="nw-gate" role="dialog" aria-label="enter the lab">
+    <p class="nw-gtitle">night lab xp</p>
+    <button type="button" class="nw-jack" id="nw-jack">JACK IN</button>
+    <p class="nw-gsub">sound on &middot; netwatch // theme</p>
+    <button type="button" class="nw-mute" id="nw-mute">enter without sound</button>
+  </div>
 
   <!-- HEADER: copied from index.html, with ../ added to every link -->
   <header>
@@ -82,6 +237,19 @@
 
     <section>
       <h2>ai experiments</h2>
+
+      <!-- THEME PLAYER: the power switch plays / stops the page music (watch-faces/switch.js).
+           Browsers may block sound until the first click/tap/key; then the ON light blinks. -->
+      <div class="nw-sentinel" id="nw-sentinel"></div>
+      <div class="nw-player" id="nw-player">
+        <audio id="theme" src="../audio/netwatch-theme.mp3" preload="auto" loop></audio>
+        <div class="nw-row">
+          <span class="nw-lcd">now playing: <strong>netwatch // theme</strong></span>
+          <button class="nw-switch" id="nw-switch" role="switch" aria-checked="false" aria-label="theme music on or off"></button>
+          <label class="nw-vol" for="theme-volume">VOL <input type="range" id="theme-volume" min="0" max="1" step="0.01" value="0.5"></label>
+        </div>
+        <span class="nw-credit">music: suno</span>
+      </div>
 
       <!-- ARTICLE: the experiment write-up -->
       <article class="box">
@@ -172,6 +340,13 @@
         <p class="meta">mood: 50/50 &middot; three letters, hidden in plain sight</p>
       </article>
 
+      <!-- PROMO: the video. Starting it fades the theme music out -->
+      <div class="box promo">
+        <h3>the promo</h3>
+        <video id="promo" src="../video/netwatch-promo.mp4" poster="../images/watch/promo-poster.jpg"
+               controls playsinline preload="metadata"></video>
+      </div>
+
       <!-- COMMENTS: approved comments are pasted here by hand.
            Copy the <div class="comment"> block for each one you publish -->
       <div class="box">
@@ -220,6 +395,77 @@
             status.textContent = "signal lost. try again later.";
           }
         });
+      </script>
+
+      <!-- THEME PLAYER + CIRCUIT BOARD SCRIPTS -->
+      <script src="watch-faces/switch.js?v=1"></script>
+      <script src="watch-faces/circuit.js?v=1"></script>
+      <script>
+        (() => {
+          const audio = document.getElementById("theme");
+          const sw = document.getElementById("nw-switch");
+          const vol = document.getElementById("theme-volume");
+          const video = document.getElementById("promo");
+          const body = document.body;
+          sw.innerHTML = drawPowerSwitch("nw");
+          let target = parseFloat(localStorage.getItem("xpThemeVol") ?? "0.5");
+          let userStopped = false, fading = null;
+          const showVol = () => vol.style.setProperty("--v", (target * 100) + "%");
+          vol.value = target; showVol();
+          const setOn = (on) => { body.classList.toggle("nw-on", on); sw.setAttribute("aria-checked", on); };
+          const cancelFade = () => { if (fading) { cancelAnimationFrame(fading); fading = null; } };
+          function ramp(from, to, ms, done) {
+            cancelFade(); const t0 = performance.now();
+            const step = (now) => {
+              const k = Math.max(0, Math.min(1, (now - t0) / ms));    // rAF time can be a hair before t0
+              audio.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+              if (k < 1) fading = requestAnimationFrame(step); else { fading = null; if (done) done(); }
+            };
+            fading = requestAnimationFrame(step);
+          }
+          const play = (ms = 2500) => {                  // fade in from silence
+            cancelFade(); audio.volume = 0;
+            return audio.play().then(() => { body.classList.remove("nw-blocked"); ramp(0, target, ms); }).catch(() => {});
+          };
+          const fadeOut = (ms) => ramp(audio.volume, 0, ms, () => { audio.pause(); });
+          audio.addEventListener("play", () => setOn(true));
+          audio.addEventListener("pause", () => setOn(false));
+          sw.addEventListener("click", () => {
+            const on = audio.paused;
+            if (on) { userStopped = false; play(800); } else { userStopped = true; fadeOut(400); }
+          });
+          vol.addEventListener("input", () => {
+            target = parseFloat(vol.value); showVol(); localStorage.setItem("xpThemeVol", target);
+            if (!fading && !audio.paused) audio.volume = target;
+          });
+          // autoplay with a fade-in; if the browser blocks it, show the entry gate (one click = music)
+          const gate = document.getElementById("nw-gate");
+          gate.addEventListener("click", (e) => {
+            body.classList.remove("nw-blocked");
+            if (e.target.id === "nw-mute") { userStopped = true; return; }
+            play();
+          });
+          document.addEventListener("keydown", (e) => {
+            if (!body.classList.contains("nw-blocked")) return;
+            body.classList.remove("nw-blocked"); if (e.key === "Escape") { userStopped = true; return; }
+            play();
+          });
+          play().then(() => { if (audio.paused) { body.classList.add("nw-blocked"); document.getElementById("nw-jack").focus(); } });
+          video.addEventListener("play", () => { body.classList.remove("nw-blocked"); if (!audio.paused) fadeOut(1500); });
+          // circuit board: draw once the page has its full height, redraw on resize
+          const board = document.getElementById("nw-board"); let boardTimer;
+          const player = document.getElementById("nw-player");
+          const redraw = () => {                         // wire the board to the switch's resting place, not its stuck one
+            const stuck = player.classList.contains("nw-stuck");
+            player.classList.remove("nw-stuck"); player.style.position = "static";
+            board.style.height = "0px"; drawBoard(board, "#nw-switch");
+            player.style.position = ""; player.classList.toggle("nw-stuck", stuck);
+          };
+          new IntersectionObserver(([e]) => player.classList.toggle("nw-stuck", !e.isIntersecting))
+            .observe(document.getElementById("nw-sentinel"));
+          window.addEventListener("load", redraw);
+          window.addEventListener("resize", () => { clearTimeout(boardTimer); boardTimer = setTimeout(redraw, 250); });
+        })();
       </script>
 
       <!-- Back link to the list of experiments -->
